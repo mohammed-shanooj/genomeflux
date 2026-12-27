@@ -10,6 +10,7 @@ from .engine import Engine, load_probes
 from .gitstore import GitStore
 from .model import GenomeError
 from .report import json_report, markdown_report
+from .html_report import html_report
 
 
 def bounded(low: int, high: int):
@@ -35,7 +36,7 @@ def parser() -> argparse.ArgumentParser:
     ):
         sub = subs.add_parser(name, help=desc)
         sub.add_argument("--repo", type=Path, default=Path("."), help="local Git repository")
-        sub.add_argument("--format", choices=("json", "markdown"), default="markdown")
+        sub.add_argument("--format", choices=("json", "markdown", "html"), default="markdown")
         sub.add_argument("--output", type=Path, help="write the report to this path instead of stdout")
         if name == "compare":
             sub.add_argument("--skip-structure", action="store_true", help="probe comparison only; omit whole-repository AST scan")
@@ -66,7 +67,9 @@ def main(argv: list[str] | None = None) -> int:
                 result = engine.compare(args.baseline, args.target, not args.skip_structure)
             else:
                 result = engine.timeline(args.baseline, args.target, args.max_commits)
-        report = (json_report(result) + "\n" if args.format == "json" else markdown_report(result))
+        report = {"json": lambda: json_report(result) + "\n",
+                  "markdown": lambda: markdown_report(result),
+                  "html": lambda: html_report(result)}[args.format]()
         if args.output:
             args.output.write_text(report, encoding="utf-8")
         else:

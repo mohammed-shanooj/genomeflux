@@ -1,0 +1,31 @@
+name: Feature request
+description: Propose a useful, well-scoped developer workflow improvement.
+title: "Feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the actual developer workflow and current limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed behavior
+      description: Include example inputs, expected outputs, and what should happen when evidence is unknown.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or trade-offs
+      description: How does this fit the restricted analysis model?
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Checklist
+      options:
+        - label: I have reviewed the README and existing issues.
+          required: true

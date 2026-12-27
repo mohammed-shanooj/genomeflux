@@ -34,7 +34,7 @@ Each track compares all observations with the baseline and independently compare
 | --- | --- | --- |
 | `--repo PATH` | all | Current directory. Local Git repository, including bare repositories. |
 | `--ref REV` | scan | HEAD. |
-| `--format json\|markdown` | all | Markdown. JSON for machine integration. |
+| `--format json\|markdown\|html` | all | Markdown. JSON for machine integration, HTML for offline evidence exploration. |
 | `--output PATH` | all | Standard output. A supplied file is written or replaced. |
 | `--probes PATH` | compare/timeline | Required JSON input. Path is relative to your current working directory. |
 | `--steps N` | compare/timeline | 10,000 modeled operations per case, range 100–100,000. |
@@ -67,3 +67,12 @@ The `schema` field is `genomeflux-report-v1`. Compare reports contain `baseline`
 - **3** — Unknown outcomes occurred and `--fail-on-unknown` supplied. Has precedence over exit 1.
 
 Scan may report skipped paths with exit 0; inspect `skipped` when requiring a complete static inventory.
+
+## Offline visual reports
+
+```bash
+genomeflux timeline v1 v5 --repo demo-history --probes examples/probes.json \
+  --format html --output genomeflux-report.html
+```
+
+Open the output locally. Search evidence, filter verdicts, expand detailed outcomes, navigate from the commit matrix to a probe, and use Print / PDF. HTML is self-contained, with no external script, stylesheet, analytics, or network dependency. All original probe inputs and modeled outcomes are visible, so review them before sharing. The public demo is built solely from a synthetic fixture.

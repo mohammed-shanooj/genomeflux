@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Self-contained offline HTML reports for scan, compare and timeline.
+- Visual commit-by-probe matrix, searchable and filterable evidence, printable layout, and escaped untrusted values.
+- Reproducible public demo, improved repository branding and contribution templates.
+- Automated HTML report and injection escaping tests, with demo build verification in CI.
+
+The report-v1 JSON schema and CLI exit codes remain unchanged. The restricted Python behavior model is still alpha.
+
 ## 0.1.0
 
 Initial alpha release.

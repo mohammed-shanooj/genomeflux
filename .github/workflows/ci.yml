@@ -26,3 +26,7 @@ jobs:
         run: |
           python examples/make_history.py demo-history
           genomeflux timeline v1 v5 --repo demo-history --probes examples/probes.json --format json
+          genomeflux timeline v1 v5 --repo demo-history --probes examples/probes.json --format html --output genomeflux-report.html
+          python examples/build_demo.py
+          test -s docs/index.html
+          test -s genomeflux-report.html
