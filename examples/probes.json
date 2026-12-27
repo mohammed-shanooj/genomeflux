@@ -1,0 +1,7 @@
+{
+  "probes": [
+    {"id": "free-shipping-boundary", "path": "pricing.py", "function": "shipping_cost", "args": [50]},
+    {"id": "paid-shipping", "path": "pricing.py", "function": "shipping_cost", "args": [49]},
+    {"id": "discount-eligibility", "path": "pricing.py", "function": "eligible", "args": [10], "kwargs": {"minimum": 10}}
+  ]
+}

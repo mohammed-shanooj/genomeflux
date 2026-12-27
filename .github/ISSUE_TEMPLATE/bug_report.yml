@@ -1,0 +1,24 @@
+name: Report a bug
+description: Report a reproducible issue with synthetic code and inputs.
+title: "bug: "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: GenomeFlux version, Python version and OS
+      placeholder: 0.1.0, Python 3.12, Linux
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Include the command, source snippet and probe. Remove credentials and private data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual observations
+    validations:
+      required: true
