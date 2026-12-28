@@ -12,7 +12,7 @@ GenomeFlux is an experimental, open-source developer CLI for comparing the obser
 
 [![Tests](https://github.com/mohammed-shanooj/genomeflux/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammed-shanooj/genomeflux/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-6ee7d2)](LICENSE) [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776ab)](pyproject.toml) [![Release](https://img.shields.io/github/v/release/mohammed-shanooj/genomeflux?include_prereleases)](https://github.com/mohammed-shanooj/genomeflux/releases)
 
-**v0.2.0 · Alpha · Git · Zero runtime dependencies**
+**v0.2.1 · Alpha · Git · Zero runtime dependencies**
 
 [Explore the interactive demo](https://mohammed-shanooj.github.io/genomeflux/) · [Download releases](https://github.com/mohammed-shanooj/genomeflux/releases)
 

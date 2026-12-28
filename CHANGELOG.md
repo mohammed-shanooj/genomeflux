@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Report compiler-invalid modules as unavailable for probes and skipped in static scans.
+- Ignore inherited Git repository overrides in analysis and demo creation.
+- Limit tree listing memory, keep one tree at a time, reduce source and AST caches, and restrict behavioral lookups to probe paths.
+- Add regression tests and update the CLI and semantics guides.
+
 ## 0.2.0
 
 - Self-contained offline HTML reports for scan, compare and timeline.

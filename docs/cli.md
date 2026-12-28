@@ -8,6 +8,8 @@ Install from the checkout with `python -m pip install -e .` or run commands as `
 genomeflux scan --repo . --ref HEAD --format json
 ```
 
+Git commands ignore inherited `GIT_*` variables so the requested repository determines which history is read. Tree listings use temporary disk space. GenomeFlux rejects listings over 16 MiB before loading them into memory. For larger repositories, use `compare --skip-structure` or `timeline` to look up only probe paths.
+
 Enumerates regular tracked `.py` files, up to 1,000 per commit. Each function found at module/class/function body level receives a qualified symbol, source line, normalized AST hash and unordered direct call-site names. Conditional definitions are not exhaustively indexed. Parse failures are reported as skipped files. No behavior inference is made by this command.
 
 ## compare

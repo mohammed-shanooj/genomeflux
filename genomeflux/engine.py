@@ -8,7 +8,7 @@ import json
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from .gitstore import GitStore, MAX_FILES
+from .gitstore import GitStore
 from .interpreter import evaluate
 from .model import GenomeError, Outcome, Probe, Unsupported, digest, relation, validate_value
 from .static import inventory, parse
@@ -74,6 +74,7 @@ class Engine:
         self.store = store
         self.probes = list(probes or [])
         self.steps = steps
+        self._paths = tuple(sorted({probe.path for probe in self.probes}))
         self._modules: dict[str, ast.Module | str] = {}
         self._observations: dict[tuple[str, str], Outcome] = {}
 
@@ -83,16 +84,20 @@ class Engine:
                 result = parse(self.store.source(blob), blob.path)
                 if sum(1 for _ in ast.walk(result)) > 20000:
                     result = "module AST exceeds 20,000 nodes"
-            except (GenomeError, SyntaxError, RecursionError, ValueError) as exc:
+                else:
+                    # Parsing alone accepts invalid scopes and duplicate parameters.
+                    # Validate the entire module without executing the code object.
+                    compile(result, blob.path, "exec", dont_inherit=True)
+            except (GenomeError, SyntaxError, RecursionError, ValueError, OverflowError) as exc:
                 # Keep error details independent of absolute local paths.
                 result = f"cannot parse source: {getattr(exc, 'msg', str(exc))}"
-            if len(self._modules) >= 256:
+            if len(self._modules) >= 8:
                 self._modules.clear()
             self._modules[blob.oid] = result
         return self._modules[blob.oid]
 
     def observe(self, commit: str, probe: Probe) -> dict[str, Any]:
-        blob = self.store.tree(commit).get(probe.path)
+        blob = self.store.tree(commit, self._paths).get(probe.path)
         if blob is None:
             outcome = Outcome("missing", detail="tracked regular Python file not found")
         else:
@@ -114,8 +119,6 @@ class Engine:
     def scan(self, ref: str) -> dict[str, Any]:
         commit = self.store.resolve(ref)
         tree = self.store.tree(commit)
-        if len(tree) > MAX_FILES:
-            raise GenomeError(f"static scan supports at most {MAX_FILES} Python files per revision")
         symbols, skipped = [], []
         for name, blob in sorted(tree.items()):
             module = self.module(blob)
