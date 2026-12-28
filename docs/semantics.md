@@ -1,6 +1,6 @@
 # Supported Python and evidence boundaries
 
-GenomeFlux 0.1 models a useful subset of pure synchronous functions. Its AST interpreter evaluates explicit nodes with bounded data. It is not a native CPython runtime, full symbolic executor, or security sandbox.
+GenomeFlux 0.2.1 models a useful subset of pure synchronous functions. Its AST interpreter evaluates explicit nodes with bounded data. It is not a native CPython runtime, full symbolic executor, or security sandbox.
 
 ## Modeled operations
 
@@ -32,12 +32,17 @@ A complete genome hashes the sorted case IDs, all known case fingerprints and th
 
 Static hashes are based on AST structure after stripping docstrings; they do not represent observable behavior and do not resolve all bindings, call edges or conditional definitions.
 
+## Source validation
+
+GenomeFlux asks the running Python compiler to validate each parsed module and discards the code object without running it. A compiler error anywhere in a module makes its probes unavailable and comparisons unknown. Static scans list the file under skipped paths. Use a Python version compatible with the source syntax.
+
 ## Resource limits
 
 | Item | Limit |
 | --- | --- |
 | Probe file | 1 MiB, 128 cases |
 | Timeline | 200 commits, 10,000 observations |
+| Git tree listing | 16 MiB per lookup |
 | Static scan | 1,000 Python files |
 | Single source blob | 128 KiB |
 | AST | 20,000 nodes |
